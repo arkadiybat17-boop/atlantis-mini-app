@@ -1,127 +1,152 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#04172f">
-<meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#041b36">
+<title>ATLANTIS V2</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<title>ATLANTIS — игровой клуб</title>
 <style>
-:root{
-  --bg:#031329;--panel:rgba(5,34,65,.82);--panel2:rgba(8,51,86,.78);
-  --cyan:#63eaff;--aqua:#19d8d0;--gold:#ffd27a;--text:#f2fbff;--muted:#a9c7dc;
-  --line:rgba(112,222,255,.25);--shadow:0 12px 34px rgba(0,0,0,.32)
-}
 *{box-sizing:border-box}
-body{margin:0;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- background:radial-gradient(ellipse at 50% 0%,#16709a 0%,#0a3b65 30%,#041b38 68%,#020e23 100%);
- min-height:100vh;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.48;z-index:0;
- background:radial-gradient(ellipse at 12% 0%,#b4f7ff44 0 2%,transparent 23%),radial-gradient(ellipse at 88% 12%,#45dfff22 0 3%,transparent 26%),radial-gradient(circle at 12% 25%,#8cefff 0 1px,transparent 2px),radial-gradient(circle at 78% 18%,#8cefff 0 1px,transparent 2px),radial-gradient(circle at 30% 70%,#8cefff 0 1px,transparent 2px);
- background-size:auto,auto,97px 131px,143px 177px,191px 211px}
-body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.20;z-index:0;
- background:linear-gradient(112deg,transparent 0 28%,#a7f5ff18 29%,transparent 43%),linear-gradient(72deg,transparent 0 62%,#a7f5ff16 63%,transparent 78%);mix-blend-mode:screen}
-.app{max-width:520px;margin:0 auto;padding:env(safe-area-inset-top) 16px calc(92px + env(safe-area-inset-bottom));position:relative;z-index:1}
-.top{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 14px}
-.brand{font-weight:900;letter-spacing:2px;font-size:23px;background:linear-gradient(90deg,#fff,#73eaff 55%,#ffd27a);-webkit-background-clip:text;color:transparent}
-.brand small{display:block;font-size:9px;letter-spacing:4px;color:#b8e9f8;margin-top:1px}
-.profile{display:flex;align-items:center;gap:9px}
-.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#1b9fbb,#153b70);border:1px solid #78eaff;font-size:22px;box-shadow:0 0 18px #25c9e855}
-.user{font-size:12px;color:var(--muted)}.user b{display:block;color:white;font-size:13px;margin-bottom:3px}
-.balance{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(110deg,rgba(8,50,85,.95),rgba(4,27,56,.9));box-shadow:var(--shadow)}
-.label{font-size:11px;color:var(--muted);letter-spacing:.5px}.amount{font-weight:850;font-size:24px;color:var(--gold);margin-top:3px}
-.tag{font-size:10px;color:#9edce9;margin-top:2px}
-.level{font-size:11px;color:#b8d7e8;text-align:right}.bar{height:5px;width:104px;border-radius:9px;background:#163b5a;margin-top:7px;overflow:hidden}.bar span{display:block;width:42%;height:100%;background:linear-gradient(90deg,#18cbd4,#ffe09a);border-radius:9px}
-.hero{margin-top:15px;min-height:218px;border:1px solid rgba(111,224,255,.42);border-radius:22px;overflow:hidden;position:relative;padding:22px 18px;background:
- linear-gradient(90deg,rgba(2,17,39,.96) 0%,rgba(2,22,45,.78) 48%,rgba(2,24,49,.16) 100%),
- radial-gradient(ellipse at 83% 56%,#35d9e8 0%,#08749a 17%,transparent 43%),
- linear-gradient(180deg,#0d527a 0%,#063458 52%,#03172f 100%);box-shadow:0 15px 40px #0007,inset 0 0 35px #6deaff18}
-.hero:before{content:"";position:absolute;inset:0;opacity:.7;pointer-events:none;background:
- linear-gradient(180deg,transparent 0 72%,#03152c 73% 100%),
- linear-gradient(90deg,transparent 0 54%,#092b4d 55% 57%,transparent 58%),
- repeating-linear-gradient(90deg,transparent 0 17px,#8cecff22 18px 19px,transparent 20px 34px);
- clip-path:polygon(48% 100%,48% 65%,53% 65%,53% 43%,57% 43%,57% 27%,61% 27%,61% 49%,65% 49%,65% 35%,69% 35%,69% 57%,73% 57%,73% 42%,78% 42%,78% 100%)}
-.hero:after{content:"♆";position:absolute;right:9px;top:3px;font-size:150px;line-height:1;color:#a6f5ff;opacity:.22;text-shadow:0 0 35px #39eaff;filter:drop-shadow(0 8px 18px #00d9ff)}
-
-.kicker{font-size:10px;letter-spacing:2px;color:var(--aqua);font-weight:800}
-.hero h1{position:relative;z-index:2;font-size:25px;line-height:1.12;margin:9px 0 7px;max-width:245px}
-.hero p{position:relative;z-index:2;font-size:12px;line-height:1.5;color:#c1d9e8;max-width:230px;margin:0}
-.btn:disabled,.claim:disabled,nav button:disabled{opacity:.82;cursor:default}
-.btn{position:relative;z-index:2;border:0;border-radius:12px;padding:11px 15px;font-weight:800;color:#05213a;background:linear-gradient(100deg,#74f0f3,#ffd27a);margin-top:15px;box-shadow:0 5px 18px #16cbd444}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin:23px 2px 11px}
-.section-head h2{font-size:16px;margin:0}.more{font-size:11px;color:var(--cyan)}
-.daily{display:flex;backdrop-filter:blur(5px);align-items:center;gap:13px;padding:13px;border:1px solid rgba(255,210,122,.35);border-radius:17px;background:linear-gradient(110deg,rgba(69,58,43,.55),rgba(8,42,70,.85));}
-.chest{width:55px;height:55px;display:grid;place-items:center;font-size:35px;border-radius:14px;background:#9c6a2530}
-.daily-copy{flex:1}.daily-copy b{font-size:13px;display:block}.daily-copy strong{display:block;color:var(--gold);font-size:20px;margin-top:3px}.daily-copy small{color:var(--muted);font-size:10px}
-.claim{border:1px solid #ffd27a88;color:#ffe1a4;background:#7d5a242e;border-radius:11px;padding:10px;font-size:11px;font-weight:800}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.game{min-height:116px;backdrop-filter:blur(4px);border:1px solid var(--line);border-radius:17px;padding:13px;position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(13,73,109,.88),rgba(4,27,54,.96));box-shadow:0 8px 20px #0003}
-.game:after{content:attr(data-icon);position:absolute;right:7px;top:7px;font-size:47px;opacity:.82;filter:drop-shadow(0 0 12px #4bdcff66)}
-.game b{display:block;position:relative;z-index:1;font-size:14px;margin-top:47px}.game small{display:block;color:var(--muted);font-size:10px;margin-top:3px;position:relative;z-index:1}
-.wide{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.mini{border:1px solid var(--line);border-radius:16px;padding:13px;background:rgba(7,39,70,.82);display:flex;gap:10px;align-items:center}
-.mini .ico{font-size:26px}.mini b{font-size:12px;display:block}.mini small{font-size:10px;color:var(--muted)}
-.notice{margin-top:17px;padding:11px 13px;border-radius:13px;background:#062544aa;border:1px solid #6bdfff22;color:#a9c7dc;font-size:10px;line-height:1.45}
-nav{position:fixed;z-index:5;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);padding:10px 8px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;background:rgba(2,17,38,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
-nav button{border:0;background:none;color:#8baec5;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:55px}
-nav button span{font-size:20px}nav button.active{color:var(--gold)}
-.toast{position:fixed;left:50%;bottom:95px;transform:translate(-50%,20px);opacity:0;transition:.25s;background:#0d4964;border:1px solid #6deaff88;padding:11px 16px;border-radius:12px;font-size:12px;z-index:10;white-space:nowrap}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(min-width:430px){.hero{min-height:205px}.game{min-height:130px}}
+body{
+ margin:0;padding:20px 16px 35px;min-height:100vh;
+ color:#eafaff;font-family:Arial,sans-serif;
+ background:radial-gradient(circle at 50% 0%,#12618a,#062b50 48%,#031329);
+}
+.app{max-width:480px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:900;letter-spacing:4px;color:#75f5ed}
+.tag{color:#f5d47c;border:1px solid #b78e43;border-radius:20px;padding:7px 12px;font-size:11px}
+.hero{text-align:center;padding:35px 10px 24px}
+.crown{font-size:45px}
+h1{font-size:35px;letter-spacing:5px;margin:8px 0;color:#f7d98b}
+.subtitle{color:#a7dce9;font-size:13px}
+.panel{
+ background:linear-gradient(145deg,#104c70,#082b4d);
+ border:1px solid #3986a0;border-radius:22px;
+ padding:22px;margin:16px 0;
+ box-shadow:0 12px 30px #00101e80;
+}
+.small{font-size:11px;letter-spacing:2px;color:#a8dce8}
+.balance{font-size:39px;font-weight:900;color:#ffdf91;margin:12px 0}
+.note{font-size:11px;color:#a9d2dc}
+.section{font-size:18px;color:#f7d98b;margin:25px 3px 12px}
+.bonus{text-align:center}
+.chest{font-size:62px;margin:10px}
+button{
+ width:100%;border:0;border-radius:14px;padding:16px;
+ background:linear-gradient(90deg,#f3d17b,#ffe8a7);
+ color:#17324b;font-size:15px;font-weight:900;
+}
+button:disabled{opacity:.55}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{
+ background:linear-gradient(145deg,#105477,#082847);
+ border:1px solid #347a96;border-radius:18px;
+ padding:18px 12px;text-align:center;min-height:125px;
+}
+.emoji{font-size:34px}
+.card strong{display:block;margin-top:9px;color:#f6d98e}
+.card span{font-size:11px;color:#a8dce8}
+.footer{text-align:center;color:#8ebdce;font-size:11px;margin-top:25px;line-height:1.6}
 </style>
 </head>
 <body>
 <div class="app">
- <header class="top">
-  <div class="brand">ATLANTIS<small>ИГРОВОЙ КЛУБ</small></div>
-  <div class="profile"><div class="user"><b>Морской странник</b>Уровень 1</div><div class="avatar">🧜</div></div>
- </header>
- <section class="balance">
-  <div><div class="label">ТВОЙ ИГРОВОЙ БАЛАНС</div><div class="amount" id="balance">1 000 ₽</div><div class="tag">Виртуальные очки · не деньги</div></div>
-  <div class="level">ОПЫТ · 120 / 500<div class="bar"><span></span></div></div>
- </section>
- <section class="hero">
-  <div class="kicker">✦ ТАЙНЫ ДРЕВНЕГО МИРА ✦</div>
-  <h1>Затерянный город<br>ждёт тебя</h1>
-  <p>Погрузись к древним храмам, исследуй затонувшие корабли и собирай тайны океана.</p>
-  <button class="btn" type="button" disabled>Начать экспедицию&nbsp; →</button>
- </section>
- <div class="section-head"><h2>Дар океана</h2><span class="more">День 1 из 7</span></div>
- <section class="daily">
-  <div class="chest">🎁</div><div class="daily-copy"><b>Подарок исследователя</b><strong>+50 ₽</strong><small>Заглядывай каждый день за наградой</small></div>
-  <button class="claim" id="claim" type="button" disabled>Скоро</button>
- </section>
- <div class="section-head"><h2>Популярные игры</h2><span class="more">Все игры →</span></div>
- <section class="grid">
-  <article class="game" data-icon="🧭"><b>Mines</b><small>Поиск древних артефактов</small></article>
-  <article class="game" data-icon="🫧"><b>Plinko</b><small>Путешествие жемчужины</small></article>
-  <article class="game" data-icon="🤿"><b>Crash</b><small>Погружение батискафа</small></article>
-  <article class="game" data-icon="🗿"><b>Towers</b><small>Тайны храма глубин</small></article>
- </section>
- <div class="section-head"><h2>Твой путь</h2><span class="more">Исследуй больше</span></div>
- <section class="wide">
-  <div class="mini"><div class="ico">📜</div><div><b>Задания</b><small>Выполняй миссии</small></div></div>
-  <div class="mini"><div class="ico">🧰</div><div><b>Сокровищница</b><small>Собирай артефакты</small></div></div>
- </section>
- <div class="notice">Важно: баланс отображает только виртуальные игровые очки. Они не являются деньгами, не имеют денежной стоимости, не продаются, не переводятся и не выводятся.</div>
+<header>
+ <div class="logo">ATLANTIS</div>
+ <div class="tag">✦ V2 ✦</div>
+</header>
+
+<div class="hero">
+ <div class="crown">👑</div>
+ <h1>ATLANTIS</h1>
+ <div class="subtitle">ТАЙНЫ ЗАТОНУВШЕГО ГОРОДА</div>
 </div>
-<nav>
- <button class="active" type="button" disabled><span>⌂</span>Главная</button>
- <button type="button" disabled><span>♧</span>Игры</button>
- <button type="button" disabled><span>♜</span>Кейсы</button>
- <button type="button" disabled><span>♛</span>Рейтинг</button>
- <button type="button" disabled><span>♙</span>Профиль</button>
-</nav>
+
+<div class="panel">
+ <div class="small">ТВОЙ ВИРТУАЛЬНЫЙ БАЛАНС</div>
+ <div class="balance" id="balance">10 000</div>
+ <div class="note">Виртуальные очки ATLANTIS · Не являются деньгами</div>
+</div>
+
+<div class="section">🎁 Ежедневный сундук</div>
+<div class="panel bonus">
+ <div class="chest">🧰</div>
+ <div style="color:#ffdf91;font-size:21px;font-weight:bold">+500 очков</div>
+ <p class="subtitle">Заглядывай за сокровищами каждый день!</p>
+ <button id="bonusButton" onclick="claimBonus()">ЗАБРАТЬ БОНУС</button>
+ <div class="note" id="bonusMessage" style="margin-top:13px"></div>
+</div>
+
+<div class="section">🌊 Мир ATLANTIS</div>
+<div class="cards">
+ <div class="card">
+  <div class="emoji">💎</div>
+  <strong>Сокровища</strong>
+  <span>Скоро открытие</span>
+ </div>
+ <div class="card">
+  <div class="emoji">🎮</div>
+  <strong>Игры</strong>
+  <span>Скоро открытие</span>
+ </div>
+ <div class="card">
+  <div class="emoji">🗺️</div>
+  <strong>Задания</strong>
+  <span>Скоро открытие</span>
+ </div>
+ <div class="card">
+  <div class="emoji">🏆</div>
+  <strong>Профиль</strong>
+  <span>Скоро открытие</span>
+ </div>
+</div>
+
+<div class="footer">
+ ✦ ДОБРО ПОЖАЛОВАТЬ В ATLANTIS ✦<br>
+ Все очки виртуальные и не имеют денежной стоимости.
+</div>
+</div>
+
 <script>
-  // Telegram Mini App: expand the app to the available viewport.
-  if (window.Telegram && window.Telegram.WebApp) {
-    const tg = window.Telegram.WebApp;
-    tg.ready();
-    tg.expand();
-    try { tg.setHeaderColor("#04172f"); } catch (e) {}
-    try { tg.setBackgroundColor("#04172f"); } catch (e) {}
-  }
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();}
+
+let balance=Number(localStorage.getItem("atlantis_balance"));
+if(!Number.isFinite(balance)||balance<0) balance=10000;
+
+let lastBonus=localStorage.getItem("atlantis_bonus_date");
+
+function today(){
+ const d=new Date();
+ return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+}
+
+function render(){
+ document.getElementById("balance").textContent=
+ balance.toLocaleString("ru-RU");
+
+ const claimed=lastBonus===today();
+ const btn=document.getElementById("bonusButton");
+ btn.disabled=claimed;
+ btn.textContent=claimed?"БОНУС УЖЕ ПОЛУЧЕН":"ЗАБРАТЬ БОНУС";
+
+ document.getElementById("bonusMessage").textContent=
+ claimed?"Возвращайся завтра за новым бонусом!":
+ "Твой сундук уже ждёт!";
+}
+
+function claimBonus(){
+ if(lastBonus===today()) return;
+ balance+=500;
+ lastBonus=today();
+ localStorage.setItem("atlantis_balance",String(balance));
+ localStorage.setItem("atlantis_bonus_date",lastBonus);
+ render();
+}
+render();
 </script>
 </body>
 </html>
